@@ -631,6 +631,13 @@ export const createBookerStore = () =>
         });
       } else {
         removeQueryParam("duration");
+        if (rescheduleUid && bookingData && durationConfig?.length) {
+          const durationMs =
+            new Date(bookingData.endTime).getTime() - new Date(bookingData.startTime).getTime();
+          const bookedDuration = durationMs / 60_000;
+          // The event may no longer offer the length of the original booking.
+          if (durationConfig.includes(bookedDuration)) set({ selectedDuration: bookedDuration });
+        }
       }
 
       // Unset selected timeslot if user is rescheduling. This could happen
